@@ -294,3 +294,9 @@ In React, use the `useGSAP()` hook (@gsap/react NPM package) to ensure proper cl
 
 https://gsap.com/docs/v3/Plugins/ScrollTrigger/
 
+## House adaptation — how lugas works
+
+- **`markers: true` is development-only** — strip markers before delivery, every time.
+- After building, scroll the real page top-to-bottom at desktop **and** mobile widths: pins must engage and release cleanly, no spacer gaps, overlaps, or content hidden under pinned elements. Then call `ScrollTrigger.refresh()` after images/fonts finish loading and re-check the same pass.
+- A ScrollTrigger that "looks right in code" but jumps in the browser is a failed build — fix and re-scroll.
+- Report briefly in casual Indonesian: triggers built, viewports scrolled, anything fixed.
